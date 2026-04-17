@@ -39,3 +39,24 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude code
+.claude/
+CLAUDE.md
+AGENTS.md
+
+# google cloud
+.gcloudignore
+
+# specs / docs
+*.spec.*
+*.test.*
+__tests__/
+__mocks__/
+
+# functions build artifacts
+functions/node_modules/
+functions/lib/
+
+# firebase cache
+.firebase/

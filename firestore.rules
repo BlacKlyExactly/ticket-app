@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /groups/{groupId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update, delete: if false;
+    }
+
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /tickets/{ticketId} {
+      allow read: if request.auth != null && request.auth.uid in resource.data.participants;
+      allow create: if request.auth != null && request.auth.uid in request.resource.data.participants;
+      allow update: if request.auth != null
+        && request.auth.uid in resource.data.participants
+        && (
+          // autor może zmieniać wszystko
+          request.auth.uid == resource.data.createdBy
+          // pozostali mogą zmieniać tylko status, lastMessageAt, updatedAt
+          || (request.resource.data.participants == resource.data.participants
+              && request.resource.data.assignedTo == resource.data.assignedTo
+              && request.resource.data.assignedToEmails == resource.data.assignedToEmails)
+        );
+
+      match /messages/{messageId} {
+        allow read, create: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/tickets/$(ticketId)).data.participants;
+      }
+
+      match /activity/{activityId} {
+        allow read: if request.auth != null
+          && request.auth.uid in get(/databases/$(database)/documents/tickets/$(ticketId)).data.participants;
+        allow write: if false;
+      }
+    }
+  }
+}
