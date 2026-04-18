@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ticket app
 
-## Getting Started
+## Opis projektu
+Projekt polega na stworzeniu webowej aplikacji do zarządzania zgłoszeniami (ticketami), umożliwiającej komunikację pomiędzy członkami zespołu lub pomiędzy klientem a firmą. System pozwala użytkownikom tworzyć zgłoszenia, śledzić ich status oraz prowadzić rozmowę w ramach danego zgłoszenia. Każdy ticket reprezentuje konkretny problem, zadanie lub zapytanie i zawiera historię wiadomości, dzięki czemu wszystkie informacje dotyczące danej sprawy znajdują się w jednym miejscu.
 
-First, run the development server:
+System może być wykorzystywany na przykład jako:
+- prosty helpdesk dla klientów
+- narzędzie do zarządzania zadaniami w zespole
+- system komunikacji pomiędzy klientem a firmą
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Funkcjonalności systemu
+Aplikacja umożliwia:
+- tworzenie nowych ticketów
+- przypisywanie ticketów do użytkowników lub zespołów
+- zmianę statusu zgłoszenia (np. open, in progress, resolved, closed)
+- prowadzenie rozmowy w ramach ticketu
+- dodawanie załączników do wiadomości
+- przeglądanie listy zgłoszeń wraz z ich aktualnym statusem
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Każdy ticket zawiera:
+- tytuł i opis problemu
+- aktualny status
+- osobę odpowiedzialną
+- historię wiadomości (czat)
+- ewentualne załączniki
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Wykorzystane technologie chmurowe
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Firebase
 
-## Learn More
+Firebase został wykorzystany jako główna platforma backendowa aplikacji.
 
-To learn more about Next.js, take a look at the following resources:
+Służy do:
+- uwierzytelniania użytkowników (Firebase Authentication)
+- przechowywania danych aplikacji w bazie Firestore
+- synchronizacji danych w czasie rzeczywistym
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Dzięki temu użytkownicy widzą natychmiast:
+- nowe wiadomości w ticketach
+- zmiany statusów zgłoszeń
+- aktualizacje przypisań ticketów
+- Google Cloud Storage
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Google Cloud Storage służy do przechowywania plików przesyłanych przez użytkowników.
 
-## Deploy on Vercel
+W systemie mogą to być na przykład:
+- zrzuty ekranu problemów
+- dokumenty związane ze zgłoszeniem
+- inne załączniki
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Pliki są przechowywane w chmurze, a w bazie danych zapisywany jest jedynie odnośnik do pliku.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Google Cloud Functions
+
+Cloud Functions zostały wykorzystane do implementacji logiki backendowej działającej w modelu serverless.
+
+Funkcje są automatycznie wywoływane w odpowiedzi na zdarzenia w systemie, takie jak:
+- utworzenie nowego ticketu
+- dodanie wiadomości do ticketu
+- zmiana statusu zgłoszenia
+- przesłanie pliku
+- Przykładowe zastosowania funkcji:
+- wysyłanie powiadomień o nowych wiadomościach
+- automatyczne przypisywanie ticketów do zespołów
+- logowanie zmian statusu
+- walidacja danych
+
+Dzięki temu logika biznesowa systemu jest oddzielona od części frontendowej aplikacji.

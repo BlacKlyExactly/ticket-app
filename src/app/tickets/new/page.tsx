@@ -23,11 +23,25 @@ export default function NewTicketPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
     if (!user || !profile) return;
+
+    if (title.trim().length === 0) {
+      setError("Tytuł jest wymagany");
+      return;
+    }
+
+    if (description.trim().length === 0) {
+      setError("Opis jest wymagany");
+      return;
+    }
+
     setError("");
     setLoading(true);
+
     try {
       const now = Date.now();
+
       const docRef = await addDoc(collection(db, "tickets"), {
         title: title.trim(),
         description: description.trim(),
@@ -42,6 +56,7 @@ export default function NewTicketPage() {
         updatedAt: now,
         lastMessageAt: null,
       });
+
       router.push(`/tickets/${docRef.id}`);
     } catch {
       setError("Błąd podczas tworzenia zgłoszenia.");
